@@ -18,15 +18,22 @@
     Content-Type = "application/manifest+json"
 
 # Proxy Brain Sparks (its own Netlify site) under this domain.
-# Trailing slash is required so relative CSS/JS/image URLs stay under /brain-sparks/.
+# Put the slashed path first: a rule from /brain-sparks also matches
+# /brain-sparks/ and would 301 to itself in a loop.
 [[redirects]]
-  from = "/brain-sparks"
-  to = "/brain-sparks/"
-  status = 301
+  from = "/brain-sparks/"
+  to = "https://brain-sparks.netlify.app/"
+  status = 200
   force = true
 
 [[redirects]]
   from = "/brain-sparks/*"
   to = "https://brain-sparks.netlify.app/:splat"
   status = 200
+  force = true
+
+[[redirects]]
+  from = "/brain-sparks"
+  to = "/brain-sparks/"
+  status = 301
   force = true

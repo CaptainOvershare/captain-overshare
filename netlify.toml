@@ -6,3 +6,27 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/brain-sparks/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/brain-sparks/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+
+# Proxy Brain Sparks (its own Netlify site) under this domain.
+# Trailing slash is required so relative CSS/JS/image URLs stay under /brain-sparks/.
+[[redirects]]
+  from = "/brain-sparks"
+  to = "/brain-sparks/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/brain-sparks/*"
+  to = "https://brain-sparks.netlify.app/:splat"
+  status = 200
+  force = true

@@ -37,3 +37,19 @@
   to = "/brain-sparks/"
   status = 301
   force = true
+
+# Unlisted Christmas gift page: make sure both slash forms serve it directly.
+[[redirects]]
+  from = "/merrychristmasanne"
+  to = "/merrychristmasanne/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/merrychristmasanne/"
+  to = "/merrychristmasanne/index.html"
+  status = 200
+
+[[headers]]
+  for = "/merrychristmasanne*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

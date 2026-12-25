@@ -43,6 +43,7 @@
   from = "/merrychristmasanne"
   to = "/merrychristmasanne/index.html"
   status = 200
+  force = true
 
 [[redirects]]
   from = "/merrychristmasanne/"
